@@ -20,7 +20,7 @@ class LeadNotifications
         if (! $mailer || in_array($name, $seen, true) || $mailer['transport'] === 'log') {
             return false;
         }
-        if ($mailer['transport'] === 'array' && ! app()->runningUnitTests()) {
+        if ($mailer['transport'] === 'array' && ! (app()->runningUnitTests() || app()->environment('testing'))) {
             return false;
         }
         foreach ($mailer['mailers'] ?? [] as $child) {

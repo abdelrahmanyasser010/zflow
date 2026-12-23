@@ -207,7 +207,7 @@ class BookingTest extends TestCase
             ->post('/en/bookings', [
                 'service' => 'nonexistent_service', 'date' => $openDate, 'time' => '09:00',
                 'name' => 'X', 'email' => 'x@example.com', 'website' => '',
-            ])->assertSessionHasErrors('schedule');
+            ])->assertSessionHasErrors('service');
 
         $this->assertDatabaseCount('consultation_bookings', 0);
     }
@@ -372,7 +372,7 @@ class BookingTest extends TestCase
         $this->assertStringContainsString('Test User', $rendered);
         $this->assertStringContainsString('test@example.com', $rendered);
         $this->assertStringContainsString('Test Company', $rendered);
-        $this->assertStringContainsString(htmlspecialchars('Zoho & ERP Consultation'), $rendered);
+        $this->assertStringContainsString(htmlspecialchars('Zoho & ERP Solutions'), $rendered);
         $this->assertStringContainsString('#'.$booking->id, $rendered);
         $this->assertStringContainsString($date, $rendered);
         $this->assertStringContainsString($time, $rendered);
@@ -396,11 +396,11 @@ class BookingTest extends TestCase
 
         $mailable = new NewConsultationBooking($booking);
 
-        $this->assertSame('استشارة Zoho وERP', $mailable->getServiceLabel());
+        $this->assertSame('حلول Zoho وERP', $mailable->getServiceLabel());
 
         $rendered = $mailable->render();
         $this->assertStringContainsString('<!DOCTYPE html>', $rendered);
-        $this->assertStringContainsString('استشارة Zoho وERP', $rendered);
+        $this->assertStringContainsString('حلول Zoho وERP', $rendered);
         $this->assertStringContainsString(htmlspecialchars('<script>alert("test")</script>'), $rendered);
         $this->assertStringNotContainsString('<script>alert("test")</script>', $rendered);
     }

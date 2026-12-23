@@ -54,8 +54,16 @@ class ExpertiseTest extends TestCase
         $this->post('/ar/contact', $input)->assertSessionHas('success');
         $this->assertDatabaseCount('contact_inquiries', 4);
         Mail::assertQueuedCount(4);
-        $this->assertSame(['general' => 30, 'zoho_erp' => 60, 'web' => 60, 'software' => 60, 'it' => 60], array_column(config('booking.services'), 'duration', 'key'));
-        $this->post('/en/bookings', ['service' => 'mobile-development', 'date' => now()->addDay()->toDateString(), 'time' => '09:00', 'name' => 'Sample', 'email' => 'sample@example.test'])->assertSessionHasErrors('schedule');
+        $this->assertSame([
+            'zoho_erp' => 60,
+            'ai_automation' => 60,
+            'custom_software' => 60,
+            'mobile_app' => 60,
+            'website_ecommerce' => 60,
+            'it_services' => 60,
+            'general' => 30,
+        ], array_column(config('booking.services'), 'duration', 'key'));
+        $this->post('/en/bookings', ['service' => 'mobile-development', 'date' => now()->addDay()->toDateString(), 'time' => '09:00', 'name' => 'Sample', 'email' => 'sample@example.test'])->assertSessionHasErrors('service');
         $this->assertDatabaseCount('consultation_bookings', 0);
     }
 }

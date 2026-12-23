@@ -46,15 +46,15 @@ class ContactTest extends TestCase
         $this->get('/en/contact')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('Contact')
             ->where('t.nav.cta', 'Book a Consultation')
-            ->where('booking.services.0.key', 'general')
-            ->where('booking.services.1.key', 'zoho_erp')
-            ->where('booking.services.4.key', 'it')
+            ->where('booking.services.0.key', 'zoho_erp')
+            ->where('booking.services.1.key', 'ai_automation')
+            ->where('booking.services.6.key', 'general')
         );
 
         $this->get('/ar/contact')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('Contact')
             ->where('t.nav.cta', 'احجز استشارة')
-            ->where('booking.services.0.key', 'general')
+            ->where('booking.services.0.key', 'zoho_erp')
         );
     }
 

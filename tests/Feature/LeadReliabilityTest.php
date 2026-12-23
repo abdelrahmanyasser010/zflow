@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Mail\ConsultationRequestReceived;
+use App\Mail\NewConsultationBooking;
 use App\Mail\NewContactInquiry;
 use App\Models\ContactInquiry;
 use App\Models\NewsletterSubscriber;
@@ -54,7 +56,9 @@ class LeadReliabilityTest extends TestCase
             ->assertSessionHas('success')->assertHeaderMissing('X-Inertia-Location');
         $this->assertDatabaseCount('consultation_bookings', 1);
         $this->assertDatabaseHas('consultation_bookings', ['name' => 'Sample', 'status' => 'pending']);
-        Mail::assertQueuedCount(1);
+        Mail::assertQueuedCount(2);
+        Mail::assertQueued(NewConsultationBooking::class, 1);
+        Mail::assertQueued(ConsultationRequestReceived::class, 1);
     }
 
     public function test_lead_time_spans_midnight_in_the_application_timezone(): void
@@ -105,12 +109,14 @@ class LeadReliabilityTest extends TestCase
         $this->post('/en/contact', $this->contact)->assertSessionHas('success');
         config(['mail.default' => 'array', 'mail.leads_email' => null]);
         $this->post('/en/bookings', $this->booking)->assertSessionHas('success');
-        Mail::assertNothingQueued();
+        Mail::assertNotQueued(NewContactInquiry::class);
+        Mail::assertNotQueued(NewConsultationBooking::class);
+        Mail::assertQueued(ConsultationRequestReceived::class, 1);
         config(['mail.leads_email' => 'leads@example.test']);
         $this->artisan('leads:recover --status')->assertSuccessful();
-        Mail::assertNothingQueued();
+        Mail::assertQueuedCount(1);
         $this->artisan('leads:recover')->assertSuccessful();
-        Mail::assertQueuedCount(2);
+        Mail::assertQueuedCount(3);
     }
 
     public function test_worker_retries_and_records_encrypted_failed_job_using_only_local_fakes(): void
@@ -149,15 +155,20 @@ class LeadReliabilityTest extends TestCase
     public function test_exhausted_dispatch_requires_explicit_recovery(): void
     {
         $fake = Mail::fake();
-        Mail::shouldReceive('to->queue')->times(3)->andThrow(new RuntimeException('Queue unavailable'));
+        Mail::shouldReceive('to->queue')->times(6)->andThrow(new RuntimeException('Queue unavailable'));
         $this->post('/en/bookings', $this->booking)->assertSessionHas('success');
-        for ($i = 0; $i < 3; $i++) {
+        for ($i = 0; $i < 2; $i++) {
             $this->artisan('leads:recover')->assertSuccessful();
         }
-        $this->assertDatabaseHas('consultation_bookings', ['notification_state' => 'blocked', 'dispatch_attempts' => 3]);
+        $this->assertDatabaseHas('consultation_bookings', [
+            'internal_notification_state' => 'blocked',
+            'internal_dispatch_attempts' => 3,
+            'customer_notification_state' => 'blocked',
+            'customer_dispatch_attempts' => 3,
+        ]);
         Mail::swap($fake);
         $this->artisan('leads:recover --retry-blocked')->assertSuccessful();
-        Mail::assertQueuedCount(1);
+        Mail::assertQueuedCount(2);
         $this->assertDatabaseCount('consultation_bookings', 1);
     }
 

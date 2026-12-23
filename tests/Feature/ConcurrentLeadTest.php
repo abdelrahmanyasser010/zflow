@@ -55,7 +55,12 @@ class ConcurrentLeadTest extends TestCase
             foreach (['contact' => 'contact_inquiries', 'bookings' => 'consultation_bookings'] as $action => $table) {
                 $this->assertSame(['saved', 'saved'], $this->race($action, ['same', 'same']));
                 $this->assertSame(1, $db->table($table)->count());
-                $this->assertSame(1, $db->table($table)->value('dispatch_attempts'));
+                if ($table === 'consultation_bookings') {
+                    $this->assertSame(1, $db->table($table)->value('internal_dispatch_attempts'));
+                    $this->assertSame(1, $db->table($table)->value('customer_dispatch_attempts'));
+                } else {
+                    $this->assertSame(1, $db->table($table)->value('dispatch_attempts'));
+                }
             }
             $rows = $db->table('consultation_bookings');
             $second = $rows->insertGetId(['booked_date' => '2030-01-07', 'booked_time' => '09:00', 'service' => 'general', 'name' => 'Other', 'email' => 'other@example.test']);

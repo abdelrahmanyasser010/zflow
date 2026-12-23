@@ -12,7 +12,7 @@
 <strong>{{ $locale === 'ar' ? 'الخدمة' : 'Service' }}:</strong> {{ $serviceLabel }}<br>
 <strong>{{ $locale === 'ar' ? 'التاريخ' : 'Requested date' }}:</strong> {{ $booking->booked_date }}<br>
 <strong>{{ $locale === 'ar' ? 'الوقت' : 'Requested time' }}:</strong> {{ $booking->booked_time }} ({{ config('app.timezone') }})<br>
-<strong>{{ $locale === 'ar' ? 'الحالة' : 'Status' }}:</strong> {{ $locale === 'ar' ? 'بانتظار التأكيد' : 'Pending confirmation' }}
+<strong>{{ $locale === 'ar' ? 'الحالة' : 'Status' }}:</strong> {{ __('site.booking.status_pending', [], $locale) }}
 </td></tr></table>
 <p style="margin:24px 0 8px;line-height:1.6">{{ $locale === 'ar' ? 'للتواصل معنا:' : 'You can reach our team at' }} <a href="mailto:{{ config('mail.from.address') }}" style="color:#087f8c">{{ config('mail.from.address') }}</a></p>
 <p style="text-align:center;margin:24px 0 0"><a href="https://wa.me/{{ preg_replace('/\D+/', '', config('services.whatsapp.number', '')) }}" style="display:inline-block;background:#168c63;color:#fff;text-decoration:none;border-radius:24px;padding:12px 22px;font-weight:bold">{{ $locale === 'ar' ? 'تواصل عبر واتساب' : 'Contact us on WhatsApp' }}</a></p>
