@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="360 60 30 30"><defs><clipPath id="clip-path">
+      <rect id="Rectangle_1767" data-name="Rectangle 1767" width="28" height="28" fill="none" />
+    </clipPath>
+    <clipPath id="clip-path-104">
+      <rect id="Rectangle_1974" data-name="Rectangle 1974" width="27.996" height="13.459" fill="none" />
+    </clipPath>
+    <clipPath id="clip-path-105">
+      <rect id="Rectangle_1975" data-name="Rectangle 1975" width="6.261" height="6.261" fill="none" />
+    </clipPath>
+    <clipPath id="clip-path-106">
+      <rect id="Rectangle_1976" data-name="Rectangle 1976" width="14.5" height="28" fill="none" />
+    </clipPath>
+    </defs><rect id="Rectangle_1973" data-name="Rectangle 1973" width="30" height="30" transform="translate(360 60)" fill="rgba(239,239,239,0)" />
+          <g id="Group_1566" data-name="Group 1566" transform="translate(361 61)">
+            <g id="Group_1565" data-name="Group 1565" clip-path="url(#clip-path)">
+              <g id="Group_1558" data-name="Group 1558" transform="translate(0.002 7.264)" opacity="0.9" style="isolation: isolate">
+                <g id="Group_1557" data-name="Group 1557">
+                  <g id="Group_1556" data-name="Group 1556" clip-path="url(#clip-path-104)">
+                    <path id="Path_1668" data-name="Path 1668" d="M22.75,21.242a.822.822,0,0,1-.581-1.4l3.387-3.387a2.739,2.739,0,0,0,0-3.87L22.665,9.693a.822.822,0,0,1,1.161-1.162l2.891,2.891a4.384,4.384,0,0,1,0,6.193L23.332,21a.818.818,0,0,1-.581.241M4.765,20.755a.821.821,0,0,1-.581-.24l-2.9-2.9a4.384,4.384,0,0,1,0-6.192l3.387-3.4A.821.821,0,0,1,5.843,9.179l-.009.009-3.391,3.4a2.74,2.74,0,0,0,0,3.869l2.9,2.9a.82.82,0,0,1-.581,1.4Z" transform="translate(-0.002 -7.783)" fill="#089949" />
+                  </g>
+                </g>
+              </g>
+              <g id="Group_1561" data-name="Group 1561" transform="translate(10.87 10.869)" opacity="0.9" style="isolation: isolate">
+                <g id="Group_1560" data-name="Group 1560">
+                  <g id="Group_1559" data-name="Group 1559" clip-path="url(#clip-path-105)">
+                    <path id="Path_1669" data-name="Path 1669" d="M14.776,17.906a3.13,3.13,0,1,1,3.131-3.129,3.13,3.13,0,0,1-3.131,3.129m0-4.618a1.488,1.488,0,1,0,1.053.436,1.488,1.488,0,0,0-1.053-.436" transform="translate(-11.647 -11.646)" fill="#f9b21d" />
+                  </g>
+                </g>
+              </g>
+              <g id="Group_1564" data-name="Group 1564" transform="translate(6.751)" opacity="0.9" style="isolation: isolate">
+                <g id="Group_1563" data-name="Group 1563">
+                  <g id="Group_1562" data-name="Group 1562" clip-path="url(#clip-path-106)">
+                    <path id="Path_1670" data-name="Path 1670" d="M14.482,21.236a7.213,7.213,0,0,1-4-1.2.822.822,0,0,1,.908-1.369,5.608,5.608,0,0,0,8.7-4.677V7.136a2.445,2.445,0,0,0-.721-1.742l-2.95-2.951a2.737,2.737,0,0,0-3.87,0L8.644,6.35A.821.821,0,1,1,7.482,5.19l3.9-3.907a4.379,4.379,0,0,1,6.194,0l2.951,2.951a4.076,4.076,0,0,1,1.2,2.9V14a7.249,7.249,0,0,1-7.25,7.23m0,6.764a4.35,4.35,0,0,1-3.1-1.282L8.435,23.765a4.077,4.077,0,0,1-1.2-2.9v-6.87A7.251,7.251,0,0,1,18.5,7.978a.823.823,0,0,1-.9,1.377l-.015-.01a5.607,5.607,0,0,0-8.714,4.669v6.85A2.444,2.444,0,0,0,9.6,22.6l2.952,2.952a2.738,2.738,0,0,0,3.87,0l3.913-3.914A.821.821,0,0,1,21.492,22.8l-3.913,3.913A4.348,4.348,0,0,1,14.482,28" transform="translate(-7.233)" fill="#e42527" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+          <rect id="Rectangle_1978" data-name="Rectangle 1978" width="30" height="30" transform="translate(360 60)" fill="none" />
+          <g transform="translate(361 122.5)"><path id="Path_28" data-name="Path 28" d="M3.279,80.431A3.286,3.286,0,0,1,0,77.147V58.75a3.283,3.283,0,0,1,4.75-2.937l6.289,3.145a.82.82,0,1,1-.733,1.466L4.017,57.279a1.642,1.642,0,0,0-2.376,1.466v18.4a1.642,1.642,0,0,0,2.376,1.466l13.995-7a1.63,1.63,0,0,0,.908-1.468v-4.4a1.633,1.633,0,0,0-.908-1.468l-4.375-2.187a.82.82,0,1,1,.733-1.466L18.744,62.8a3.276,3.276,0,0,1,1.813,2.934v4.4a3.276,3.276,0,0,1-1.813,2.934L4.75,80.081a3.3,3.3,0,0,1-1.471.35Z" transform="translate(0 -55.465)" fill="#226db4" />
+                </g><g transform="translate(481 152.479)"><path id="Path_111133" data-name="Path 111133" d="M119.589,95.312l-3.805,6.737a6.294,6.294,0,0,0-5.489-3.246,6.2,6.2,0,0,0-2.194.4,9.022,9.022,0,0,1,10.586-4.229,8.694,8.694,0,0,1,.9.339Z" transform="translate(-97.058 -85.538)" fill="#6e49b8" />
+            </g></svg>

@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Semantic theme tokens (rgb channels, consumed by tailwind.config.js) ----
+   Light: off-white page, white cards, navy headings.
+   Dark: midnight navy page, lighter navy surfaces, off-white text — never pure black. */
+:root {
+  color-scheme: light;
+  --c-page: 246 249 253;
+  --c-ink: 8 22 50;
+  --c-link: 24 72 172;
+  --c-selected: 222 237 255;
+  --c-control: 115 133 155;
+  --c-focus: 29 78 216;
+  --c-error: 185 28 28;
+  --c-card: 255 255 255;
+  --c-elevated: 235 242 251;
+  --c-border: 209 222 237;
+  --c-border-soft: 241 245 249;
+  --c-heading: 15 43 91;
+  --c-body: 51 65 85;
+  --c-muted: 73 94 121;
+  --c-shadow: 15 23 42;
+  --c-accent: 6 182 212;
+}
+.dark {
+  color-scheme: dark;
+  --c-page: 10 18 36;
+  --c-link: 103 232 249;
+  --c-selected: 26 55 90;
+  --c-control: 119 141 169;
+  --c-focus: 103 232 249;
+  --c-error: 248 113 113;
+  --c-card: 18 31 54;
+  --c-elevated: 26 42 70;
+  --c-border: 45 62 92;
+  --c-border-soft: 32 47 76;
+  --c-heading: 241 245 249;
+  --c-body: 203 213 225;
+  --c-muted: 148 163 184;
+  --c-shadow: 0 0 0;
+  --c-accent: 6 182 212;
+}
+
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+[dir='rtl'] body { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+/* IBM Plex Sans Arabic tops out at 700 — map faux "extrabold" to 700 in RTL */
+[dir='rtl'] .font-extrabold { font-weight: 700; }
+
+/* ---- Motion design system ----
+   Shared easing curves + durations (see reveal/hero/underline rules below).
+   Tailwind utility transitions keep their own 150–250ms defaults, which fit
+   the same ranges. */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-reveal: 500ms;
+  --dur-fast: 200ms;
+  --dur-normal: 300ms;
+  --dur-slow: 500ms;
+}
+
+/* Smooth theme switching: the toggle briefly adds .theme-switching so color
+   surfaces cross-fade instead of snapping. Only colors — no filters, no
+   full-page fades. */
+.theme-switching *, .theme-switching *::before, .theme-switching *::after {
+  transition: background-color .3s var(--ease-inout-soft), border-color .3s var(--ease-inout-soft), color .3s var(--ease-inout-soft), fill .3s var(--ease-inout-soft) !important;
+}
+
+
+/* Hero entrance — one keyframe, staggered delays. `backwards` fill keeps the
+   from-state only during the delay; the natural state stays visible, so
+   reduced-motion (animations disabled globally) shows content immediately. */
+@keyframes z-rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hero-anim { animation: z-rise-in .6s var(--ease-out-soft) backwards; }
+.hero-d1 { animation-delay: .06s }
+.hero-d2 { animation-delay: .14s }
+.hero-d3 { animation-delay: .24s }
+.hero-d4 { animation-delay: .34s }
+.hero-d5 { animation-delay: .46s }
+.hero-d6 { animation-delay: .58s }
+
+/* Staggered list animations */
+@keyframes z-stagger-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.stagger-in > * { animation: z-stagger-in .5s var(--ease-out-soft) backwards; }
+.stagger-in > *:nth-child(1) { animation-delay: 60ms; }
+.stagger-in > *:nth-child(2) { animation-delay: 120ms; }
+.stagger-in > *:nth-child(3) { animation-delay: 180ms; }
+.stagger-in > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-in > *:nth-child(5) { animation-delay: 300ms; }
+.stagger-in > *:nth-child(6) { animation-delay: 360ms; }
+
+@layer components {
+  .btn { @apply min-h-11 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:focus-visible:outline-accent-400 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0; }
+
+  .btn-primary { @apply bg-brand-700 text-white hover:bg-brand-dark hover:shadow-lg hover:shadow-brand/25 dark:hover:bg-brand-600; }
+  .btn-accent { @apply bg-accent text-brand-dark hover:bg-accent-300 hover:shadow-lg hover:shadow-accent/30; }
+  .btn-outline { @apply border border-brand text-brand hover:bg-brand hover:text-white dark:border-brand-400 dark:text-brand-300 dark:hover:bg-brand-600 dark:hover:text-white; }
+  .btn-ghost { @apply border border-white/40 text-white hover:bg-white/10; }
+  .btn-whatsapp { @apply bg-[#25D366] text-white hover:brightness-110; }
+  .btn-whatsapp-outline { @apply border border-[#25D366] text-[#128C7E] hover:bg-green-50 dark:hover:bg-white/5 dark:text-[#4ADE80]; }
+
+  /* Primary CTA highlight sweep — one soft light pass on hover. */
+  .btn-accent { position: relative; overflow: hidden; }
+  .btn-accent::before {
+    content: ''; position: absolute; inset: 0; width: 55%;
+    transform: translateX(-130%) skewX(-15deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+    transition: transform .65s var(--ease-out-soft);
+  }
+  .btn-accent:hover::before { transform: translateX(240%) skewX(-15deg); }
+  [dir='rtl'] .btn-accent::before { transform: translateX(130%) skewX(15deg); }
+  [dir='rtl'] .btn-accent:hover::before { transform: translateX(-240%) skewX(15deg); }
+
+  .btn-sm { @apply px-3.5 py-2 text-sm; }
+
+  .text-link { color: rgb(var(--c-link)); }
+  .field:enabled { border-color: rgb(var(--c-control)); }
+  .field:focus-visible { outline: 3px solid rgb(var(--c-focus)); outline-offset: 2px; }
+  .field[aria-invalid=true], .field[aria-invalid=true]:focus { border-color: rgb(var(--c-error)); }
+  .field[aria-invalid=true] + span { color: rgb(var(--c-error)); }
+  .field { @apply min-w-0 min-h-11 text-base w-full px-3 py-2 scroll-mt-24 rounded-lg border border-line bg-elevated text-heading placeholder:text-muted placeholder:opacity-100 transition-colors duration-200 focus:border-brand focus:ring-2 focus:ring-accent/40; }
+
+  /* Enhanced card with more visual depth */
+  .card { @apply rounded-lg border border-line bg-card p-4 sm:p-6 transition-all duration-300; }
+  
+  /* Card hover lift with glow */
+  .card-lift { @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-accent/50; }
+  
+  /* Surface variations */
+  .surface-glass { @apply bg-white/60 dark:bg-brand-dark/60 backdrop-blur-md border border-white/20 dark:border-white/10; }
+  .surface-elevated { @apply bg-elevated/50 dark:bg-elevated/50; }
+  
+  /* Gradient text */
+  .text-gradient { @apply bg-gradient-to-r from-brand via-brand-700 to-accent bg-clip-text text-transparent; }
+  .text-gradient-accent { @apply bg-gradient-to-r from-accent to-accent-400 bg-clip-text text-transparent; }
+  
+  /* Subtle glow utility */
+  .glow-accent { box-shadow: 0 0 30px rgb(var(--c-accent) / 0.15), 0 0 60px rgb(var(--c-accent) / 0.08); }
+  .glow-brand { box-shadow: 0 0 30px rgb(30 58 138 / 0.15), 0 0 60px rgb(30 58 138 / 0.08); }
+  
+  /* Animated underline */
+  .underline-anim { @apply relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full; }
+  
+  /* Focus ring enhancement */
+  .focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card dark:focus-visible:ring-offset-brand-dark; }
+}
+
+.page-enter-active, .page-leave-active { transition: opacity .2s; }
+.page-enter-from, .page-leave-to { opacity: 0; }
+
+/* Page transition */
+.page-transition-enter-active,
+.page-transition-leave-active {
+  transition: opacity .25s var(--ease-out-soft), transform .25s var(--ease-out-soft);
+}
+.page-transition-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-transition-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+@media (prefers-reduced-motion: reduce) { 
+  * { 
+    transition: none !important; 
+    animation: none !important; 
+  }
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Selection colors */
+::selection { background-color: rgb(var(--c-accent) / 0.3); color: inherit; }
+.dark ::selection { background-color: rgb(var(--c-accent) / 0.4); }
+
+/* Reduced motion for reveals */
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim { animation: none; opacity: 1; }
+}
+
+.portfolio :is(a, button, input, select):focus-visible {
+  outline: 3px solid rgb(var(--c-focus));
+  outline-offset: 3px;
+}
+.portfolio :is(a, button, input, select) { scroll-margin-top: 6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio :is(a, button, input, select) { transition: none; }
+  .portfolio .btn { transform: none; }
+}
+
+@layer base {
+  :where(a, button, summary, select, input, textarea):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  :where(h1, h2, h3, button, summary) { overflow-wrap: anywhere; }
+  :lang(ar):where(h1, h2, h3) { letter-spacing: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* The Z fold is drawn in three passes. The small composition stays in flow. */
+.intro h1 { font-size:clamp(1.875rem,8.5vw,3.625rem); line-height:1.07; }
+:lang(en) .intro h1 { letter-spacing:-.05em; }
+:lang(ar) .intro h1 { line-height:1.3; }
+@media (min-width:1024px) {
+  .intro h1 { font-size:clamp(3.125rem,4.35vw,3.75rem); }
+  .intro-copy { max-width:32rem; }
+  .intro h1 span + span { margin-top:.12em; }
+  .intro-actions { margin-top:2rem; }
+}
+.service-entry .moving-part { color:#008d86; }
+.dark .service-entry .moving-part, .hero-mark .moving-part { color:#43efc6; }
+@keyframes line-in { from { clip-path:inset(0 0 95%); transform:translateY(.35em); } to { clip-path:inset(-10%); transform:none; } }
+@keyframes settle { from { opacity:.25; transform:translateY(12px); } }
+@keyframes uncover { from { clip-path:inset(0 0 9%); } to { clip-path:inset(0); } }
+@keyframes assemble { from { transform:translate(var(--x,0),var(--y,12px)) rotate(var(--turn,0deg)) scale(var(--scale,.93)); opacity:.35; } }
+@media (prefers-reduced-motion:no-preference) {
+  .intro h1 span { display:block; animation:line-in 620ms var(--ease-out-soft) backwards; }
+  .intro h1 span + span { animation-delay:90ms; }
+  .intro-copy, .intro-actions { animation:settle 500ms var(--ease-out-soft) 150ms backwards; }
+  .intro-actions { animation-delay:240ms; }
+  .hero-mark, .entered .mark, .entered.spotlight { animation:assemble 580ms var(--ease-out-soft) var(--delay,0ms) backwards; }
+  .entered:not(:has(.work-art,.mark)):not(.spotlight) { animation:settle var(--dur-reveal) var(--ease-out-soft) var(--delay,0ms) backwards; }
+  .entered .work-text, .case-intro h1 { animation:settle 440ms var(--ease-out-soft) 110ms backwards; }
+  .entered .work-art { animation:uncover 600ms var(--ease-out-soft) var(--delay,0ms) backwards; }
+  .motion-arrow, .mark .moving-part, .filter-chip {
+    transition:transform var(--dur-normal) var(--ease-out-soft), color var(--dur-fast), background-color var(--dur-fast);
+  }
+  .moving-part { transform-box:fill-box; transform-origin:center; }
+  .group:is(:hover,:focus-visible) .motion-arrow { transform:translateX(4px); }
+  [dir=rtl] .group:is(:hover,:focus-visible) .motion-arrow { transform:translateX(-4px) rotate(180deg); }
+  .service-entry:is(:hover,:focus-visible) .moving-part { transform:translate(2px,-3px); }
+  .service-entry:is(:hover,:focus-visible) .mark-mobile .moving-part { transform:translate(4px,-5px); }
+  .service-entry:is(:hover,:focus-visible) .mark-ai .moving-part { transform:translateX(5px); }
+  .service-entry:is(:hover,:focus-visible) .mark-software .moving-part { transform:rotate(-17deg); }
+  .service-entry:is(:hover,:focus-visible) .mark-data .moving-part { transform:translateY(-3px); }
+  .service-entry:is(:hover,:focus-visible) .mark-it .moving-part { transform:translateY(-6px); }
+  #mobile-menu, .disclosure-body:not(.hidden), details[open] > p { animation:settle 240ms var(--ease-out-soft); }
+  .filter-chip:active { transform:scale(.96); }
+}
+@media (max-width:639px) {
+  .intro h1 { line-height:1.12; }
+  .intro h1:lang(ar) { line-height:1.3; }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="540 30 30 30"><defs><clipPath id="clip-path">
+      <rect id="Rectangle_1767" data-name="Rectangle 1767" width="28" height="28" fill="none" />
+    </clipPath>
+    <clipPath id="clip-path-78">
+      <rect id="Rectangle_1913" data-name="Rectangle 1913" width="21.524" height="26.902" fill="none" />
+    </clipPath>
+    <clipPath id="clip-path-79">
+      <rect id="Rectangle_1914" data-name="Rectangle 1914" width="9.931" height="11.077" fill="none" />
+    </clipPath>
+    </defs><rect id="Rectangle_1912" data-name="Rectangle 1912" width="30" height="30" transform="translate(540 30)" fill="rgba(239,239,239,0)" />
+          <g id="Group_1440" data-name="Group 1440" transform="translate(541 31)">
+            <g id="Group_1439" data-name="Group 1439" clip-path="url(#clip-path)">
+              <g id="Group_1435" data-name="Group 1435" transform="translate(0 0.549)" opacity="0.9" style="isolation: isolate">
+                <g id="Group_1434" data-name="Group 1434">
+                  <g id="Group_1433" data-name="Group 1433" clip-path="url(#clip-path-78)">
+                    <path id="Path_1630" data-name="Path 1630" d="M14.565,27.49a3.538,3.538,0,0,1-2.516-1.042L.24,14.621a.821.821,0,0,1,0-1.16L12.051,1.632a3.555,3.555,0,0,1,5.032,0l4.2,4.207a.82.82,0,0,1,0,1.159l-7.029,7.04,7.03,7.04a.821.821,0,0,1,0,1.159l-4.206,4.209a3.526,3.526,0,0,1-2.514,1.042M1.98,14.041,13.21,25.288a1.913,1.913,0,0,0,2.709,0l3.627-3.63-7.03-7.039a.822.822,0,0,1,0-1.16l7.03-7.04L15.922,2.791a1.916,1.916,0,0,0-2.709,0Z" transform="translate(0 -0.588)" fill="#226db4" />
+                  </g>
+                </g>
+              </g>
+              <g id="Group_1438" data-name="Group 1438" transform="translate(18.069 8.461)" opacity="0.9" style="isolation: isolate">
+                <g id="Group_1437" data-name="Group 1437">
+                  <g id="Group_1436" data-name="Group 1436" clip-path="url(#clip-path-79)">
+                    <path id="Path_1631" data-name="Path 1631" d="M24.891,20.142a.822.822,0,0,1-.581-.241L19.6,15.183a.82.82,0,0,1,0-1.159l4.71-4.718a.82.82,0,0,1,1.161,0l2.781,2.786a3.56,3.56,0,0,1,0,5.024L25.471,19.9a.82.82,0,0,1-.581.241M21.34,14.6l3.551,3.557,2.2-2.2a1.916,1.916,0,0,0,0-2.7l-2.2-2.2Z" transform="translate(-19.36 -9.066)" fill="#e42527" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+          <rect id="Rectangle_1916" data-name="Rectangle 1916" width="30" height="30" transform="translate(540 30)" fill="none" />
+          </svg>
