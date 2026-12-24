@@ -268,8 +268,8 @@ return [
         'details' => 'Service details',
         'impact' => 'Real business impact.',
         'badge' => 'Business technology & software engineering',
-        'title' => 'Intelligent technology.',
-        'subtitle' => 'Connect Zoho and ERP with custom software, mobile apps and AI automation. Give your teams clear reporting and the cloud support to keep work moving.',
+        'title' => 'Software engineering & Zoho solutions',
+        'subtitle' => 'We serve businesses in Egypt, Saudi Arabia and the UAE with Zoho and ERP solutions, custom software, mobile apps, AI automation, reporting and cloud support.',
         'cta_whatsapp' => 'Talk to an Expert',
         'cta_book' => 'Book a Consultation',
     ],
@@ -813,8 +813,8 @@ return [
 
     'catalog' => [
         'hero_badge' => 'Zoho Ecosystem Directory',
-        'hero_title' => 'The Zoho ecosystem, working as one',
-        'hero_sub' => 'One suite covering sales, finance, support, marketing and operations. Browse the applications below — or search for the one you need — and see how ZFlow implements, customizes and connects them around your business.',
+        'hero_title' => 'Zoho implementation, customization & support',
+        'hero_sub' => 'ZFlow helps you set up, customize and connect Zoho applications for sales, finance, customer support, marketing and operations, with ongoing implementation support. Explore the applications that fit your business.',
         'hero_stats' => ':count applications · :bundles enterprise suites',
         'search_label' => 'Search applications',
         'search_ph' => 'Search Zoho apps…',
@@ -1131,11 +1131,11 @@ return [
             ],
             'books' => [
                 'meta' => [
-                    'title' => 'Zoho Books — Setup, Migration & Accounting Automation | ZFlow Solutions',
-                    'desc' => 'What Zoho Books covers — invoicing, bank reconciliation, VAT and reporting — plus a balanced comparison with QuickBooks, Xero and FreshBooks.',
+                    'title' => 'Zoho Books — Accounting & Invoicing Software for Businesses | ZFlow Solutions',
+                    'desc' => 'Explore Zoho Books accounting and invoicing software for businesses, including expenses, bank reconciliation and reporting, with setup, migration and support.',
                 ],
                 'hero' => [
-                    'headline' => 'Clear, connected books for growing businesses.',
+                    'headline' => 'Zoho Books: accounting and invoicing software for businesses',
                     'sub' => 'Zoho Books handles invoicing, expenses, bank reconciliation and tax-ready reporting in one connected system — and ZFlow sets it up to match how your business actually bills and reports.',
                 ],
                 'challenges' => [
@@ -1611,14 +1611,14 @@ return [
     ],
 
     'meta' => [
-        'home_title' => 'ZFlow Solutions — Business Technology, AI & Software Engineering',
-        'home_desc' => 'Explore Zoho and ERP consulting, custom software, AI automation, mobile development, business intelligence and IT infrastructure from ZFlow Solutions.',
+        'home_title' => 'Software Development & Zoho Solutions in Egypt, Saudi Arabia and UAE | ZFlow Solutions',
+        'home_desc' => 'ZFlow Solutions serves Egypt, Saudi Arabia and the UAE with Zoho, ERP, custom software, web and mobile development, and AI-powered business automation.',
         'services_title' => 'Zoho, Software, AI, Mobile, BI & Cloud Services — ZFlow Solutions',
         'services_desc' => 'Compare six service areas, from ERP implementation and web development to AI assistants, mobile apps, management reporting and cloud support.',
         'solutions_title' => 'Business Solutions for Operations, Service and Reporting — ZFlow Solutions',
         'solutions_desc' => 'Explore ways to route requests, answer customer questions, review documents, support field teams and reconcile reports across systems.',
-        'zoho_title' => 'Zoho Ecosystem & Expertise — ZFlow Solutions',
-        'zoho_desc' => 'Zoho consulting practice: implementation, customization, integrations and support across the Zoho suite.',
+        'zoho_title' => 'Zoho Implementation, Setup, Customization & Support | ZFlow Solutions',
+        'zoho_desc' => 'Get Zoho implementation, setup, customization, integration and support for your business, with connected applications and workflows tailored to your needs.',
         'about_title' => 'About ZFlow Solutions — Business Technology & Engineering',
         'about_desc' => 'ZFlow Solutions combines Zoho & ERP consulting, software engineering and IT services with AI automation, mobile apps, business intelligence and cloud support.',
         'resources_title' => 'Resources — ZFlow Solutions',

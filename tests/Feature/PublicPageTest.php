@@ -46,6 +46,27 @@ class PublicPageTest extends TestCase
         $this->assertSame(count($titles), count(array_unique($descriptions)));
     }
 
+    public function test_arabic_search_terms_are_exposed_in_localized_page_metadata(): void
+    {
+        $keywords = [
+            '/ar' => 'شركة برمجة وحلول زوهو Zoho في مصر والسعودية والإمارات',
+            '/ar/zoho' => 'شريكك في تطبيق زوهو Zoho',
+            '/ar/zoho/books' => 'زوهو بوكس Zoho Books: برنامج محاسبة وفوترة للشركات',
+            '/ar/services/mobile-development' => 'شركة برمجة تطبيقات الجوال أندرويد وiOS',
+            '/ar/services/ai-automation' => 'أتمتة الأعمال بالذكاء الاصطناعي للشركات',
+        ];
+
+        foreach ($keywords as $path => $keyword) {
+            $response = $this->get($path)->assertOk();
+            $seo = $response->viewData('page')['props']['seo'];
+            $head = explode('</head>', $response->getContent())[0];
+
+            $this->assertStringContainsString($keyword, $seo['title']);
+            $this->assertStringContainsString(e($keyword), $head);
+            $this->assertSame('index,follow', $seo['robots']);
+        }
+    }
+
     public function test_only_current_product_chapter_is_sent_and_private_paths_are_absent(): void
     {
         $this->assertArrayNotHasKey('products', $this->get('/en')->viewData('page')['props']['t']);

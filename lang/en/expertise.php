@@ -2,8 +2,8 @@
 
 return [
     'ai' => [
-        'title' => 'AI & Intelligent Automation',
-        'description' => 'Use approved business knowledge to draft answers, process documents and guide routine work across CRM and ERP systems. Keep people in control of important decisions.',
+        'title' => 'AI-Powered Business Automation for Companies',
+        'description' => 'Automate business workflows with AI, from drafting answers and processing documents to connecting CRM and ERP systems, while keeping people in control of important decisions.',
         'items' => [
             ['AI agents and assistants', 'Help employees look up an order, gather context and start an approved workflow within their permissions.'],
             ['Workflow automation', 'Route requests to the right approver, send reminders and synchronize records between systems.'],
@@ -16,8 +16,8 @@ return [
         'steps' => ['Choose a task and define the data people may share. Agree on access, privacy and retention rules.', 'Test a pilot against reviewed examples, missing information and conflicting documents. Check sources and require approval for sensitive actions.', 'Monitor errors and overrides, review permissions and give staff a manual fallback when the output is unreliable.'],
     ],
     'mobile' => [
-        'title' => 'Mobile Application Development',
-        'description' => 'Build Android and iOS apps for customers and field teams. Connect orders, appointments and tasks to the systems your business already uses.',
+        'title' => 'Android & iOS Mobile App Development Company',
+        'description' => 'ZFlow Solutions builds Android and iOS mobile apps for customers and field teams, with user experience design, backend integration and support after launch.',
         'items' => [
             ['Android and iOS', 'Compare native and cross-platform delivery against device features, operating systems and maintenance needs.'],
             ['Mobile UI and UX', 'Prototype the shortest useful path through each task. Test touch targets, Arabic layouts and English navigation.'],
