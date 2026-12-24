@@ -26,6 +26,8 @@ class PageController extends Controller
             default => 'WebPage',
         };
 
+        $organization = $this->organizationSchema();
+
         return Inertia::render($component, $props + ['seo' => [
             'title' => $title,
             'description' => $description,
@@ -34,10 +36,13 @@ class PageController extends Controller
                 '@context' => 'https://schema.org', '@type' => $type,
                 'name' => $title, 'description' => $description,
                 'url' => url()->current(),
-                ...($component === 'Home' ? ['publisher' => $this->organizationSchema()] : []),
                 ...($component === 'Service'
-                    ? ['provider' => $this->organizationSchema(), 'serviceType' => $props['content']['title']]
-                    : ['inLanguage' => app()->getLocale()]),
+                    ? [
+                        'provider' => $organization,
+                        'serviceType' => $props['content']['title'],
+                        'areaServed' => $organization['areaServed'],
+                    ]
+                    : ['inLanguage' => app()->getLocale(), 'publisher' => $organization]),
             ],
         ]]);
     }
