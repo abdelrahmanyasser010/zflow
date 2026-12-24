@@ -41,5 +41,12 @@
   @vite(['resources/css/app.css', 'resources/js/app.js'])
   @inertiaHead
 </head>
-<body class="bg-surface text-body antialiased">@inertia</body>
+<body class="bg-surface text-body antialiased">
+  @if ($seo && $seo['robots'] === 'index,follow')
+    <noscript>
+      @include('public-summary')
+    </noscript>
+  @endif
+  @inertia
+</body>
 </html>

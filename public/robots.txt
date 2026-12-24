@@ -1,2 +1,6 @@
+# Public crawling is enabled, including search and AI discovery crawlers.
+# This does not distinguish training from search; existing access is preserved.
 User-agent: *
 Disallow:
+
+Sitemap: https://zflow-solutions.com/sitemap.xml

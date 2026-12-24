@@ -1,0 +1,39 @@
+# ZFlow Solutions
+
+> ZFlow Solutions is a business technology and software engineering company serving businesses in Egypt, Saudi Arabia and the United Arab Emirates. We provide Zoho and ERP implementation, customization, integration and support; custom software, web and mobile development; AI-powered business automation; data analytics; and IT and cloud services.
+
+The company website is available in English and Arabic. The links below describe ZFlow's services and published work. Zoho applications are third-party products; ZFlow provides consulting and implementation services around them. Contact ZFlow to confirm project scope, pricing and delivery requirements.
+
+## English
+
+- [Home](https://zflow-solutions.com/en): Company overview and business technology services.
+- [About ZFlow](https://zflow-solutions.com/en/about): Company approach and expertise.
+- [Services](https://zflow-solutions.com/en/services): Software engineering, Zoho and ERP solutions, IT and related services.
+- [Solutions](https://zflow-solutions.com/en/solutions): Business workflows and technology solutions.
+- [Zoho implementation](https://zflow-solutions.com/en/zoho): Setup, customization, integration and ongoing support for Zoho applications.
+- [Zoho CRM](https://zflow-solutions.com/en/zoho/crm): Sales pipelines, lead management, automation and CRM implementation.
+- [Zoho Books](https://zflow-solutions.com/en/zoho/books): Accounting, invoicing, financial workflows and implementation.
+- [Zoho Creator](https://zflow-solutions.com/en/zoho/creator): Custom low-code business applications and workflows.
+- [Mobile development](https://zflow-solutions.com/en/services/mobile-development): Android and iOS applications, UI/UX and backend integration.
+- [AI automation](https://zflow-solutions.com/en/services/ai-automation): AI assistants, document processing, knowledge retrieval and business workflow automation with human review.
+- [Portfolio](https://zflow-solutions.com/en/portfolio): Published projects and delivered scope.
+- [Contact](https://zflow-solutions.com/en/contact): General inquiries and consultation requests.
+
+## العربية
+
+- [الرئيسية](https://zflow-solutions.com/ar): شركة برمجة وحلول زوهو للشركات في مصر والسعودية والإمارات.
+- [عن الشركة](https://zflow-solutions.com/ar/about): نبذة عن ZFlow Solutions ومنهجية العمل.
+- [الخدمات](https://zflow-solutions.com/ar/services): تطوير البرمجيات وحلول زوهو وتخطيط موارد المؤسسات وخدمات تقنية المعلومات.
+- [الحلول](https://zflow-solutions.com/ar/solutions): حلول الأعمال وربط الأنظمة.
+- [تطبيق زوهو](https://zflow-solutions.com/ar/zoho): إعداد وتخصيص وتكامل ودعم تطبيقات Zoho.
+- [Zoho CRM](https://zflow-solutions.com/ar/zoho/crm): إدارة العملاء والمبيعات وأتمتة العمليات.
+- [Zoho Books](https://zflow-solutions.com/ar/zoho/books): المحاسبة والفوترة وإدارة العمليات المالية للشركات.
+- [Zoho Creator](https://zflow-solutions.com/ar/zoho/creator): بناء تطبيقات الأعمال المخصصة.
+- [تطوير تطبيقات الجوال](https://zflow-solutions.com/ar/services/mobile-development): تطبيقات أندرويد وiOS وتصميم تجربة المستخدم وربط الأنظمة.
+- [الأتمتة بالذكاء الاصطناعي](https://zflow-solutions.com/ar/services/ai-automation): أتمتة سير العمل ومعالجة المستندات والمساعدات الذكية مع المراجعة البشرية.
+- [المشاريع](https://zflow-solutions.com/ar/portfolio): المشاريع المنشورة ونطاق العمل المنفذ.
+- [التواصل](https://zflow-solutions.com/ar/contact): الاستفسارات وطلبات الاستشارة.
+
+## Optional
+
+- [XML sitemap](https://zflow-solutions.com/sitemap.xml): Published bilingual pages.
